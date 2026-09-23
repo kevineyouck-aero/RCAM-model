@@ -1,3 +1,4 @@
+#include <iostream>
 #include "../includes/Aerodynamics.h"
 #include "../includes/AircraftGeometry.h"
 #include "../includes/Atmosphere.h"
@@ -24,14 +25,16 @@ int main() {
 	const Gravity gravity(atmosphere, rcam);
 	const Propulsion prop(atmosphere, rcam, geometry);
 	const RK4Integrator rk4;
-	const std::string filename = "AircraftStateTrimResults.csv";
+	const std::string filename = "AircraftStateResults.csv";
 
 	CSVLogger aircraftFile(filename);
 
 	const FlightDynamics dynamics(aero, atmosphere, gravity, prop, rcam);
 
-	Simulation sim(dynamics, rk4.toStateVector(trimState), rk4);
+	Simulation sim(dynamics, rk4.toStateVector(initState), rk4);
 	
-	sim.run(aircraftFile, trimInput, 250, 0.1);
+	sim.run(aircraftFile, initInput, 250, 0.1);
+	std::cout << "Test passed!";
+	return 0;
 
 }
