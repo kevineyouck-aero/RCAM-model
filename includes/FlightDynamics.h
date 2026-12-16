@@ -95,6 +95,25 @@ public:
 	**/
 	StateVector computeStateDerivatives(const AircraftState& state, const ControlInputs& input) const;
 
+	/**
+		* Computes the climb angle of the aircraft
+		*
+		* @param nedAircraftVelocity 3D-vector expressed in the vehicle-carried NED frame.
+		* @return A climb angle (rad)
+
+
+	**/
+	double calculateClimbAngle(const Eigen::Vector3d& nedAircraftVelocity) const;
+
+	/**
+		* Computes the course angle of the aircraft
+		*
+		* @param nedAircraftVelocity 3D-vector expressed in the vehicle-carried NED frame.
+		* @return A course angle (rad)
+
+
+	**/
+	double calculateCourseAngle(const Eigen::Vector3d& nedAircraftVelocity) const;
 private:
 	const Aerodynamics& aero_;
 	const Atmosphere& atmosphere_;

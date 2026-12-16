@@ -1,5 +1,4 @@
 #pragma once
-#include <vector>
 #include <numbers>
 #include <Eigen/Dense>
 
@@ -8,7 +7,7 @@ struct AircraftState
 {
 	double u, v, w;				// Body axis velocities (m/s)
 	double p, q, r;				// Body axis angular rate (rad/s)
-	double psi, theta, phi;		// Euler angles (rad)
+	double phi, theta, psi;		// Euler angles (rad)
 	double pn, pe, pd;			// NED position (m)
 
 };

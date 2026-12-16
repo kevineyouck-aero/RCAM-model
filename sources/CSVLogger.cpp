@@ -3,7 +3,7 @@
 CSVLogger::CSVLogger(const std::string& filename):
 	file_(filename, std::ios::out | std::ios::trunc)
 {
-	if (!file_) {
+	if (!file_ || !file_.is_open()) {
 		throw std::runtime_error(
 			"Unable to open CSV file"
 		);

@@ -1,4 +1,5 @@
 #include "../includes/FlightDynamics.h"
+#include <stdexcept>
 
 
 FlightDynamics::FlightDynamics(const Aerodynamics& aero, 
@@ -59,6 +60,13 @@ Eigen::Vector3d FlightDynamics::bodyAircraftEulerAngleRates(const AircraftState&
 	double theta = state.theta;
 	double phi = state.phi;
 
+	constexpr double Keps = 1e-06;
+	if (std::fabs(std::cos(theta)) < Keps) {
+		throw std::runtime_error(
+			"bodyAircraftEulerAngleRates: singularity to theta = +/- 90 deg"
+		);
+	}
+
 	Eigen::Matrix3d H_phi_theta; 
 	H_phi_theta << 1, std::sin(phi) * std::tan(theta), std::cos(phi) * std::tan(theta),
 				   0,			std::cos(phi),				 -std::sin(phi),
@@ -78,8 +86,8 @@ Eigen::Vector3d FlightDynamics::nedAircraftVelocity(const AircraftState& state) 
 
 	// Designs the DCM rotation matrices 
 	Eigen::Matrix3d C1v;
-	C1v <<  std::cos(phi), std::sin(phi), 0,
-		   -std::sin(phi), std::cos(phi), 0,
+	C1v <<  std::cos(psi), std::sin(psi), 0,
+		   -std::sin(psi), std::cos(psi), 0,
 				  0,           0,         1 ;
 	Eigen::Matrix3d C21;
 	C21 << std::cos(theta), 0, -std::sin(theta),
@@ -87,10 +95,10 @@ Eigen::Vector3d FlightDynamics::nedAircraftVelocity(const AircraftState& state) 
 		   std::sin(theta), 0,  std::cos(theta);
 	Eigen::Matrix3d Cb2;
 	Cb2 <<  1,			0,			 0,
-			0,  std::cos(psi), std::sin(psi),
-			0, -std::sin(psi), std::cos(psi);
+			0,  std::cos(phi), std::sin(phi),
+			0, -std::sin(phi), std::cos(phi);
 
-	const Eigen::Matrix3d DCM_matrix_Cbv = Cb2 * C21 * C1v; // Reference order matters phi -> theta -> psi
+	const Eigen::Matrix3d DCM_matrix_Cbv = Cb2 * C21 * C1v; // Reference order matters psi -> theta -> phi
 	const Eigen::Vector3d bodyTranslationalVelocity = { state.u, state.v, state.w };
 
 	// Applies a change of frame from the body frame to the vehicle-carried NED frame
@@ -129,4 +137,21 @@ StateVector FlightDynamics::computeStateDerivatives(const AircraftState& state, 
 	stateDerivative.segment<3>(6) = phi_theta_psi_dot;
 	stateDerivative.segment<3>(9) = pn_pe_pd_dot;
 	return stateDerivative;
+}
+
+double FlightDynamics::calculateClimbAngle(const Eigen::Vector3d& nedVelocityVector) const
+{
+	const double Vn = nedVelocityVector(0); // Gets the aircraft's velocity in the North direction
+	const double Ve = nedVelocityVector(1); // Gets the aircraft's velocity in the East direction
+	const double Vd = nedVelocityVector(2); // Gets the aircraft's velocity in the Down direction
+
+	return std::atan2(-Vd, std::sqrt(Vn * Vn + Ve * Ve)); // Calculates the climb angle (rad)
+}
+
+double FlightDynamics::calculateCourseAngle(const Eigen::Vector3d& nedVelocityVector) const
+{
+	const double Vn = nedVelocityVector(0); // Gets the aircraft's velocity in the North direction
+	const double Ve = nedVelocityVector(1); // Gets the aircraft's velocity in the East direction
+
+	return std::atan2(Ve,Vn);
 }

@@ -24,9 +24,12 @@ void Simulation::run(CSVLogger& logger,
 						   state_,
 						   input,
 						   dt);
-		if ((i + 1) % loggingInterval == 0) {
+		if ((i + 1) % loggingInterval == 0)
 			logger.write(state_, (i + 1) * dt);
-		}
+		
+		if (state_(11) >= 0.0)
+			break;
+		
 	}
 		
 }
