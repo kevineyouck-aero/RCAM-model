@@ -98,7 +98,7 @@ Eigen::Vector3d FlightDynamics::nedAircraftVelocity(const AircraftState& state) 
 			0,  std::cos(phi), std::sin(phi),
 			0, -std::sin(phi), std::cos(phi);
 
-	const Eigen::Matrix3d DCM_matrix_Cbv = Cb2 * C21 * C1v; // Reference order matters psi -> theta -> phi
+	const Eigen::Matrix3d DCM_matrix_Cbv = Cb2 * C21 * C1v; // Reference order matters phi -> theta -> psi
 	const Eigen::Vector3d bodyTranslationalVelocity = { state.u, state.v, state.w };
 
 	// Applies a change of frame from the body frame to the vehicle-carried NED frame

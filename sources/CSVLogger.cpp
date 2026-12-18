@@ -1,5 +1,5 @@
 #include "../includes/CSVLogger.h"
-
+#include <iomanip>
 CSVLogger::CSVLogger(const std::string& filename):
 	file_(filename, std::ios::out | std::ios::trunc)
 {
@@ -8,6 +8,7 @@ CSVLogger::CSVLogger(const std::string& filename):
 			"Unable to open CSV file"
 		);
 	}
+	file_ << std::fixed << std::setprecision(12);
 }
 
 void CSVLogger::writeHeader()
@@ -18,7 +19,7 @@ void CSVLogger::writeHeader()
 void CSVLogger::write(const StateVector& vector, double time)
 {
 	file_ << time;
-	for (Eigen::Index i = 0; i < vector.size(); i++)	
-		file_ << "," << vector(i);
+	for (Eigen::Index i = 0; i < vector.size(); i++)
+		file_ << "," << vector(i);	
 	file_ << "\n";
 }
