@@ -125,7 +125,7 @@ conditions and state derivatives with the original MATLAB implementation of the 
 trim condition, the response to a perturbation (damped phugoid) and the geodetic navigation.
 
 Steady-state straight and level flight (SSSLF) Va = 85 m/s, γ = 0,
-results from Levenberg-Marquardt Solver :
+results from Levenberg-Marquardt Solver:
 
 | Variable | Value |
 |---|---|

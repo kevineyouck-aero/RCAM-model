@@ -4,11 +4,13 @@
 
 
 GeodeticCoordinates::GeodeticCoordinates(double lat0_rad, double lon0_rad, double h0_m):
+    phi_(lat0_rad),
+    lambda_(lon0_rad),
     lat0_(lat0_rad),
 	lon0_(lon0_rad),
 	h0_(h0_m),
-	phi_(lat0_rad),
-	lambda_(lon0_rad)
+    h_(h0_m)
+	
 {
 }
 
@@ -30,16 +32,27 @@ double GeodeticCoordinates::calculatePrimeVerticalRadius(double latitude) const
 
 void GeodeticCoordinates::update(double pn, double pe, double pd)
 {
-    const double phiPrev = getLatitude();
-	double dpn = pn - pnPrev_;
-	double dpe = pe - pePrev_;
-    double h = h0_ - pd;
+	const double dpn = pn - pnPrev_;
+	const double dpe = pe - pePrev_;
+    h_ = h0_ - pd;
 
-    double M = calculateMeridianRadius(phiPrev);
-    double N = calculatePrimeVerticalRadius(phiPrev);
+    double M = calculateMeridianRadius(phi_);
+    double N = calculatePrimeVerticalRadius(phi_);
 
-	phi_ += dpn / (M + h);
-	lambda_ += dpe / ((N + h) * std::cos(phiPrev));
+	double dphi = dpn / (M + h_);
+    const double phiMid = phi_ + dphi * 0.5;
+	dphi = dpn / (calculateMeridianRadius(phiMid) + h_);
+
+    const double cosPhi = std::cos(phiMid);
+    if (cosPhi < 1e-9)
+        throw std::runtime_error("GeodeticCoordinates::update: singularity to latitude = +/- 90 deg");
+
+    const double dlambda = dpe / ((calculatePrimeVerticalRadius(phiMid) + h_) * cosPhi);
+
+    phi_ += dphi;
+    lambda_ += dlambda;
+
+	lambda_ = std::remainder(lambda_, 2.0 * std::numbers::pi); // Wrap longitude to [-pi, pi]
 
 	pnPrev_ = pn;
 	pePrev_ = pe;

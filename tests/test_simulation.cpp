@@ -51,26 +51,32 @@ int main() {
 	Simulation sim(dynamics, rk4.toStateVector(initState), rk4, geo);	
 
 	bool useTrim = false;
-	std::cout << "Would you like to use trim conditions? (true/false): ";
+	std::cout << "Would you like to trim your RCAM model? Type true if yes, false otherwise (true/false): ";
 	std::cin >> std::boolalpha >> useTrim;
 	std::cout << "Typed Input: " << std::boolalpha << useTrim << std::endl;
+	
 	const std::string filename = useTrim ? "AircraftStateTrimResultswithSolver.csv" : "AircraftStateResults.csv";
 	CSVLogger aircraftFile(filename);
+	
 	if (!useTrim) {	
 		sim.run(aircraftFile, initInput, 250, 0.1);
 	} 
 	else { 
 
-		std::cout << std::setprecision(12);
-		std::cout << "================================================================================" << std::endl;
-		std::cout << "Initial State:\n" << Z0.head(9) << std::endl;
-		std::cout << "================================================================================" << std::endl;
-		std::cout << "Initial Inputs:\n" << Z0.tail(5) << std::endl;
-		std::cout << "================================================================================" << std::endl;
+		
+		
 		Eigen::VectorXd Z_trim = trimmer.solve(Z0, ned0, 85.0, 0.0);
 		const auto [s, in] = trimAircraft::unpack(Z_trim, ned0);
 		Eigen::VectorXd Q_final = trimmer.residuals(s, in, 85.0, 0.0);
 		Simulation simAndTrim(dynamics, rk4.toStateVector(s), rk4, geo);
+
+		std::cout << std::setprecision(12);
+		std::cout << "================================================================================" << std::endl;
+		std::cout << "Initial State:\n" << Z_start.head(9) << std::endl;
+		std::cout << "================================================================================" << std::endl;
+		std::cout << "Initial Inputs:\n" << Z_start.tail(5) << std::endl;
+		std::cout << "================================================================================" << std::endl;
+		
 		std::cout << "Trimmed State:\n" << Z_trim.head(9) << std::endl;
 		std::cout << "================================================================================" << std::endl;
 		std::cout << "Trimmed Inputs:\n" << Z_trim.tail(5) << std::endl;
