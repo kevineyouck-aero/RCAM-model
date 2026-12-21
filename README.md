@@ -76,47 +76,47 @@ at every simulation step
 
 ##  Project Structure
 ```text
-RCAM-model
-    includes/
-        Aerodynamics.h
-        AircraftGeometry.h
-        Atmosphere.h
-        CSVLogger.h
-        FlightDynamics.h
-        ForceModel.h  --> Not yet Implemented
-        GeodeticCoordinates.h
-        Gravity.h
-        Propulsion.h
-        RCAM_model.h
-        RK4Integrator.h
-        Simulation.h
-        trimAircraft.h
-    sources/
-        Aerodynamics.cpp
-        AircraftGeometry.cpp
-        Atmosphere.cpp
-        CSVLogger.cpp
-        FlightDynamics.cpp
-        ForceModel.cpp  --> Not yet Implemented
-        GeodeticCoordinates.cpp
-        Gravity.cpp
-        Propulsion.cpp
-        RCAM_model.cpp
-        RK4Integrator.cpp
-        Simulation.cpp
-        trimAircraft.cpp
-    tests/
-        test_Aerodynamics.cpp
-        test_flight_dynamics.cpp
-        test_geodeticCoordinates.cpp
-        test_gravity.cpp
-        test_propulsion.cpp
-        test_RK4Integrator.cpp
-        test_simulation.cpp
-        test_trimAircraft.cpp
-    AircraftStateResults.csv
-    AircraftStateTrimResultswithSolver.csv
-    README.md
+|-- RCAM-model
+|-- includes/
+|   |-- Aerodynamics.h
+|   |-- AircraftGeometry.h
+|   |-- Atmosphere.h
+|   |-- CSVLogger.h
+|   |-- FlightDynamics.h
+|   |-- ForceModel.h  --> Not yet Implemented
+|   |-- GeodeticCoordinates.h
+|   |-- Gravity.h
+|   |-- Propulsion.h
+|   |-- RCAM_model.h
+|   |-- RK4Integrator.h
+|   |-- Simulation.h
+|   |-- trimAircraft.h
+|-- sources/
+|   |-- Aerodynamics.cpp
+|   |-- AircraftGeometry.cpp
+|   |-- Atmosphere.cpp
+|   |-- CSVLogger.cpp
+|   |-- FlightDynamics.cpp
+|   |-- ForceModel.cpp  --> Not yet Implemented
+|   |-- GeodeticCoordinates.cpp
+|   |-- Gravity.cpp
+|   |-- Propulsion.cpp
+|   |-- RCAM_model.cpp
+|   |-- RK4Integrator.cpp
+|   |-- Simulation.cpp
+|   |-- trimAircraft.cpp
+|-- tests/
+|   |-- test_Aerodynamics.cpp
+|   |-- test_flight_dynamics.cpp
+|   |-- test_geodeticCoordinates.cpp
+|   |-- test_gravity.cpp
+|   |-- test_propulsion.cpp
+|   |-- test_RK4Integrator.cpp
+|   |-- test_simulation.cpp
+|   |-- test_trimAircraft.cpp
+|-- AircraftStateResults.csv
+|-- AircraftStateTrimResultswithSolver.csv
+|-- README.md
 ```
 
 ## Validation
